@@ -16,7 +16,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 h1{margin:0 0 32px;font-size:clamp(40px,6.2vw,88px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
 h2{margin:0 0 20px;font-size:clamp(30px,3.8vw,52px);line-height:1.1;letter-spacing:-.025em;font-weight:800}
 h3{margin:0;font-size:22px;line-height:1.25;font-weight:700}
-.mk{padding:0 12px;border-radius:10px;display:inline-block;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mk{padding:0 12px;border-radius:10px;display:inline-block;box-decoration-break:clone;-webkit-box-decoration-break:clone;background-image:linear-gradient(var(--mkc),var(--mkc));background-repeat:no-repeat;background-size:100% 100%}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:32px;padding-bottom:88px}
 .hero>div:first-child{flex:1.2 1 480px;min-width:0}
 .hero>div:last-child{flex:1 1 320px;display:flex;justify-content:center}
@@ -56,3 +56,49 @@ footer nav{font-size:15px}
 .ph{background:#FFF3C4;padding:2px 6px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Bewegung */
+.prog{position:fixed;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,#B1EDBF,#6A6FB0);transform:scaleX(0);transform-origin:0 50%;z-index:20}
+header{position:sticky;top:0;z-index:15;background:rgba(244,247,242,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header .wrap{padding-top:14px;padding-bottom:14px;transition:padding .25s}
+header img{transition:height .25s}
+header.small .wrap{padding-top:8px;padding-bottom:8px}
+header.small img{height:44px}
+header.small{box-shadow:0 1px 0 #DDE6DC}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+nav a:hover{text-decoration:none}
+section[id],#top{scroll-margin-top:84px}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(0,-12px) rotate(1.5deg)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(8px,10px) rotate(-1.5deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.hero .eyebrow,.hero h1,.hero .lead{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.28s}.hero .lead+.lead{animation-delay:.4s}
+.hero .mk{animation:sweep .9s cubic-bezier(.6,.1,.2,1) .7s both}
+.hero .mk+.mk{animation-delay:1s}
+.art{animation:up 1s cubic-bezier(.2,.7,.2,1) .2s both}
+.art g{transform-box:fill-box;transform-origin:center}
+.f1{animation:drift 9s ease-in-out infinite}.f2{animation:drift2 11s ease-in-out infinite}.f3{animation:drift 7s ease-in-out infinite reverse}
+.f4{animation:bob 5s ease-in-out infinite}.f5{animation:bob 6.5s ease-in-out infinite reverse}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .band .mk{background-size:0% 100%}
+.js .band.in .mk{animation:sweep .8s cubic-bezier(.6,.1,.2,1) both}
+.js .band.in .mk:nth-of-type(1){animation-delay:.3s}.js .band.in .mk:nth-of-type(2){animation-delay:.55s}.js .band.in .mk:nth-of-type(3){animation-delay:.8s}.js .band.in .mk:nth-of-type(4){animation-delay:1.05s}
+.card,.step{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.js .card.rv.in,.js .step.rv.in{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,opacity .7s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 34px -16px rgba(0,45,32,.35)}
+.step:hover{transform:translateX(8px);box-shadow:0 14px 30px -18px rgba(0,45,32,.35)}
+.card .st{position:relative;padding-left:26px}
+.card .st::before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#6A6FB0;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.matrix{transition:border-color .3s,background .3s}.matrix:hover{border-color:var(--ac);background:#fff}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .rv{opacity:1;transform:none}
+.js .band .mk{background-size:100% 100%}
+.prog{display:none}
+}
