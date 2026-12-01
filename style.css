@@ -149,3 +149,9 @@ dl.words dd{margin:0}
 .vl-bar select{font:inherit;min-height:40px;border-radius:10px;border:0;padding:0 8px;background:#fff;color:#002D20}
 .vl-now{background:rgba(177,237,191,.55);box-shadow:0 0 0 8px rgba(177,237,191,.55);border-radius:6px;transition:background .3s}
 body.ls .vl-btn{min-height:52px;font-size:19px}
+
+nav .vl-btn{min-height:40px;padding:0 16px;font-size:inherit;margin-left:-8px}
+@media (max-width:1100px){nav .vl-btn{margin-left:0}}
+@media (min-width:561px){header nav{gap:0 20px}}
+nav .vl-btn svg{flex:none}
+body.ls nav .vl-btn{min-height:40px;font-size:inherit}
