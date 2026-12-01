@@ -121,11 +121,11 @@ html,body{overflow-x:clip}
 /* Kachelfarben (je Stressfaktor eigene Farbe) */
 .k0{background:#B1EDBF}
 .k1{background:#D7D9FF}
-.k2{background:#C9E9E4}
-.k3{background:#E6DCF8}
-.k4{background:#DDF0C2}
-.k5{background:#C9D7F5}
-.k6{background:#DCE6DA}
+.k2{background:#8FD8A6}
+.k3{background:#B9BCF2}
+.k4{background:#D6F5DE}
+.k5{background:#EBECFF}
+.k6{background:#CFE3D4}
 #faktoren+#seminar{padding-top:88px}
 nav{align-items:center}
 nav a.lang+a.lang{margin-left:-8px}
